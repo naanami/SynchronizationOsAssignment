@@ -1,0 +1,23 @@
+task 1
+
+version a may give a wrong result coz threads can overwrite each other when doing counter++ at the same time.
+versions b and c use mutex or spinlock to make only one thread change counter at a time, so it works correctly.
+
+task 2
+
+mutex is good when critical section is long or threads may sleep, cuz it actually blocks other threads.
+spinlock is ok when critical section is short, but it wastes cpu if held for long.
+so spinning is worse in long critical sections cuz threads just keep looping instead of waiting.
+
+task 3
+
+we still need mutex to protect the buffer indexes and actual array, coz semaphores only track empty/full slots but don’t prevent two threads from writing/reading same index at once.
+
+task 4
+
+using sleep() is not reliable cuz threads may wake up in random order, so the print order can get messed up.
+
+task 5
+
+if semaphore is 1, only one thread can print at a time.
+if it’s too big, more threads than printers can run at once, breaking the limit.
